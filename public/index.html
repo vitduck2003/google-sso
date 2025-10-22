@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google SSO Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .login-btn {
+            display: inline-block;
+            background: #4285f4;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            font-weight: bold;
+        }
+        .login-btn:hover {
+            background: #3367d6;
+        }
+        .logout-btn {
+            display: inline-block;
+            background: #ea4335;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            border-radius: 5px;
+            margin: 10px;
+            font-weight: bold;
+        }
+        .logout-btn:hover {
+            background: #d93025;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔐 Google SSO Test Page</h1>
+        <p>Click the button below to test Google authentication:</p>
+        
+        <a href="/auth/google" class="login-btn">
+            📧 Login with Google
+        </a>
+        
+        <br><br>
+        
+        <a href="/auth/logout" class="logout-btn">
+            🚪 Logout
+        </a>
+        
+        <hr>
+        
+        <h3>Test URLs:</h3>
+        <ul style="text-align: left;">
+            <li><strong>Login:</strong> <a href="/auth/google">/auth/google</a></li>
+            <li><strong>Callback:</strong> /auth/google/callback (automatic)</li>
+            <li><strong>Logout:</strong> <a href="/auth/logout">/auth/logout</a></li>
+        </ul>
+        
+        <h3>Expected Flow:</h3>
+        <ol style="text-align: left;">
+            <li>Click "Login with Google"</li>
+            <li>Redirected to Google OAuth consent screen</li>
+            <li>After approval, redirected back to callback</li>
+            <li>Display user information (name, email, avatar)</li>
+            <li>Test logout functionality</li>
+        </ol>
+    </div>
+</body>
+</html>
